@@ -6,7 +6,7 @@ An online electronics shop. It manages its own devices (laptops, phones, monitor
 |---|---|
 | Student ID | 79789 |
 | Partner's student ID | 79865 |
-| This application | https://electronics-store-api.onrender.com |
+| This application | https://electronics-store-api-xmwl.onrender.com |
 | Partner's application | https://accessories-supplier-api.onrender.com |
 | Partner's repository | https://github.com/murat79865/accessories-supplier-api |
 
@@ -57,7 +57,7 @@ Both applications return the same product format. Fields that only one applicati
 ### Create a product
 
 ```bash
-curl -X POST https://electronics-store-api.onrender.com/api/products \
+curl -X POST https://electronics-store-api-xmwl.onrender.com/api/products \
   -H "Content-Type: application/json" \
   -d '{
   "sku": "EL-2001",
@@ -93,7 +93,7 @@ Response `201 Created`:
 ### Read the partner's products
 
 ```bash
-curl https://electronics-store-api.onrender.com/api/external/products
+curl https://electronics-store-api-xmwl.onrender.com/api/external/products
 ```
 
 ```json
