@@ -62,8 +62,8 @@ public class PartnerClient {
     }
 
     /**
-     * Free hosting puts an idle application to sleep after 15 minutes. Both applications call each other's
-     * /api/info, which keeps both awake. This endpoint does not use the partner's database.
+     * Free hosting puts an idle application to sleep after 15 minutes. This call to the partner's
+     * /api/info keeps it awake. This endpoint does not use the partner's database.
      */
     @Scheduled(initialDelayString = "PT1M", fixedDelayString = "PT10M")
     void keepPartnerAwake() {

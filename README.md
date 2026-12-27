@@ -1,13 +1,13 @@
 # Ozan Electronics
 
-An online electronics shop. It manages its own devices (laptops, phones, monitors) and also shows accessories from an external supplier, the partner application **Murat Accessories**.
+An online electronics shop. It manages its own devices (laptops, phones, monitors) and also shows products from an external supplier, the partner application **Vistula Marketplace**.
 
 | | |
 |---|---|
 | Student ID | 79789 |
 | Partner's student ID | 79865 |
 | This application | https://electronics-store-api-xmwl.onrender.com |
-| Partner's application | https://accessories-supplier-api.onrender.com |
+| Partner's application | https://vistula-marketplace-79865.onrender.com |
 | Partner's repository | https://github.com/murat79865/accessories-supplier-api |
 
 ## Features
@@ -28,7 +28,7 @@ flowchart LR
     UA["Browser UI (HTML + JavaScript)"] --> BA["Spring Boot backend"]
     BA --> DA[("PostgreSQL A")]
   end
-  subgraph B["Murat Accessories (student 79865)"]
+  subgraph B["Vistula Marketplace (student 79865)"]
     UB["Web interface"] --> BB["Spring Boot backend"]
     BB --> DB[("PostgreSQL B")]
   end
@@ -52,7 +52,7 @@ flowchart LR
 
 CORS is open for `GET` requests, so pages from other domains can read the API.
 
-Both applications return the same product format. Fields that only one application has are inside `attributes`.
+Common contract: both applications return a JSON array from `GET /api/products`, and every product has `id`, `name`, `description`, `category`, `price` and `currency`. This application adds `sku`, `stock`, `attributes` and `source`. Fields that the partner does not send are `null` in `/api/external/products`, and the web page leaves them out.
 
 ### Create a product
 
@@ -102,10 +102,9 @@ curl https://electronics-store-api-xmwl.onrender.com/api/external/products
   "message": "Live data from the partner API",
   "fetchedAt": "2026-12-27T21:25:44.096Z",
   "products": [
-    { "id": 1, "sku": "AC-2001", "name": "Slim Case X5", "description": "Shock-absorbing phone case",
-      "category": "Cases", "price": 79.00, "currency": "PLN", "stock": 60,
-      "attributes": { "compatibleWith": "Phone X5", "color": "Graphite" },
-      "source": { "studentId": "79865", "application": "Murat Accessories" } }
+    { "id": 1, "sku": null, "name": "Laptop Pro 15", "description": "15-inch laptop, 16 GB RAM, 512 GB SSD",
+      "category": "Electronics", "price": 4299.00, "currency": "PLN", "stock": null,
+      "attributes": null, "source": null }
   ]
 }
 ```
@@ -149,9 +148,9 @@ The application runs as a Docker web service on Render, with a PostgreSQL databa
 | Variable | Value |
 |---|---|
 | `DATABASE_URL` | Connection string of this application's database |
-| `PARTNER_API_URL` | `https://accessories-supplier-api.onrender.com` |
+| `PARTNER_API_URL` | `https://vistula-marketplace-79865.onrender.com` |
 
-The free server sleeps after 15 minutes without traffic, and the first request then takes longer. Both applications call each other's `/api/info` every 10 minutes to stay awake.
+The free server sleeps after 15 minutes without traffic, and the first request then takes longer. This application calls the partner's `/api/info` every 10 minutes, which keeps the partner awake while this application is running.
 
 The API has no login, because the assignment does not require one. Anyone with the address can change the sample data.
 
