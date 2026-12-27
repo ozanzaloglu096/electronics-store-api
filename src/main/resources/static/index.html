@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ozan Electronics</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Ozan Electronics</h1>
+      <p>Our own devices, plus accessories from an external supplier</p>
+    </div>
+    <button id="add" class="primary">Add product</button>
+  </header>
+
+  <main>
+    <p id="notice" role="status" hidden></p>
+
+    <section class="local">
+      <div class="title">
+        <h2>Our products</h2>
+        <span class="tag">Local database</span>
+      </div>
+      <div id="local" class="grid"></div>
+    </section>
+
+    <section class="external">
+      <div class="title">
+        <h2>External supplier products</h2>
+        <span class="tag">Partner REST API</span>
+        <button id="refresh">Refresh</button>
+      </div>
+      <p id="partner-status" role="status">Loading supplier products…</p>
+      <div id="external" class="grid"></div>
+    </section>
+  </main>
+
+  <footer>Student 79789 · Partner 79865 · <a href="/api/products">/api/products</a></footer>
+
+  <dialog id="dialog">
+    <form id="form">
+      <h2 id="form-title">Add product</h2>
+      <label>SKU <input name="sku" required maxlength="40"></label>
+      <label>Name <input name="name" required maxlength="120"></label>
+      <label>Brand <input name="brand" required maxlength="60"></label>
+      <label>Category <input name="category" required maxlength="60"></label>
+      <label>Price (PLN) <input name="price" type="number" min="0.01" step="0.01" required></label>
+      <label>Stock <input name="stock" type="number" min="0" step="1" required></label>
+      <label>Warranty (months) <input name="warrantyMonths" type="number" min="0" max="120" required></label>
+      <label class="wide">Description <textarea name="description" maxlength="500" rows="2"></textarea></label>
+      <p id="form-error" role="alert"></p>
+      <div class="buttons">
+        <button type="button" id="cancel">Cancel</button>
+        <button class="primary">Save</button>
+      </div>
+    </form>
+  </dialog>
+  <script src="app.js"></script>
+</body>
+</html>

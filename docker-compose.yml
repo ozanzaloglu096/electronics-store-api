@@ -1,0 +1,9 @@
+services:
+  database:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: electronics
+      POSTGRES_USER: electronics
+      POSTGRES_PASSWORD: electronics
+    ports:
+      - "5432:5432"
