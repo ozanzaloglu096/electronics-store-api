@@ -4,6 +4,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.header;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -56,5 +57,14 @@ class ProductApiTest {
         mvc.perform(get("/api/external/products")).andExpect(status().isOk())
                 .andExpect(jsonPath("$.status").value("NOT_CONFIGURED"));
         mvc.perform(get("/api/products")).andExpect(status().isOk());
+    }
+
+    @Test
+    void otherDomainsCanReadButNotChange() throws Exception {
+        mvc.perform(get("/api/products").header("Origin", "https://partner.example"))
+                .andExpect(status().isOk()).andExpect(header().string("Access-Control-Allow-Origin", "*"));
+        mvc.perform(post("/api/products").header("Origin", "https://partner.example")
+                        .contentType(MediaType.APPLICATION_JSON).content(body("T-4", "5")))
+                .andExpect(status().isForbidden());
     }
 }

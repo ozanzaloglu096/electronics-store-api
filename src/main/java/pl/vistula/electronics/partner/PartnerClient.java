@@ -54,10 +54,10 @@ public class PartnerClient {
             log.warn("Partner API is unavailable: {}", e.getMessage());
             PartnerCatalog cached = lastGood;
             if (cached != null) {
-                return new PartnerCatalog(Status.STALE, "Partner API is unavailable, showing the last known data",
+                return new PartnerCatalog(Status.STALE, "Supplier unavailable, showing the last known data",
                         cached.fetchedAt(), cached.products());
             }
-            return new PartnerCatalog(Status.UNAVAILABLE, "Partner API is temporarily unavailable", null, List.of());
+            return new PartnerCatalog(Status.UNAVAILABLE, "Supplier unavailable", null, List.of());
         }
     }
 

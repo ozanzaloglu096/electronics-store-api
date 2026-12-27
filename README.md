@@ -16,7 +16,7 @@ An online electronics shop. It manages its own devices (laptops, phones, monitor
 - Own PostgreSQL database. The partner's database is never accessed.
 - The backend reads the partner's products from the partner's REST API.
 - "Our products" and "External supplier products" are separate, labelled sections.
-- If the partner does not answer within 8 seconds, local products keep working. The page shows the last known supplier data with its time, or a message when there is none, and tries again automatically.
+- If the partner does not answer within 8 seconds, local products keep working. The page shows the last known supplier data with its time, or "Supplier unavailable" when there is none, and tries again automatically.
 
 **Technology:** Java 21, Spring Boot, Spring Data JPA, PostgreSQL. The web interface is HTML, CSS and JavaScript that calls this application's REST API.
 
@@ -49,6 +49,8 @@ flowchart LR
 | DELETE | `/api/products/{id}` | Delete a product | 204 | 404 |
 | GET | `/api/external/products` | Partner's products, retrieved by this backend | 200 | |
 | GET | `/api/info` | Application status, without database access | 200 | |
+
+CORS is open for `GET` requests, so pages from other domains can read the API.
 
 Both applications return the same product format. Fields that only one application has are inside `attributes`.
 
