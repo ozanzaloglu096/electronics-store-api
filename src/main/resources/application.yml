@@ -1,5 +1,7 @@
 server:
   port: ${PORT:8080}
+  # The hosting proxy handles HTTPS. This makes the application see its real public address.
+  forward-headers-strategy: framework
 
 spring:
   application:
