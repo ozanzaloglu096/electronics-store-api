@@ -23,6 +23,6 @@ spring:
     open-in-view: false
 
 partner:
-  # Address of the partner application, e.g. https://accessories-supplier-api.onrender.com
+  # Address of the partner application, e.g. https://vistula-marketplace-79865.onrender.com
   api-url: ${PARTNER_API_URL:}
   timeout: 8s

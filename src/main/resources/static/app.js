@@ -27,11 +27,13 @@ function card(product) {
   const attributes = Object.entries(product.attributes || {}).map(([name, value]) => `${name}: ${value}`).join(' · ');
   node.append(
     element('h3', '', product.name),
-    element('p', 'meta', `${product.sku} · ${product.category}`),
-    element('p', '', product.description || ''),
-    element('p', 'meta', attributes),
-    element('p', 'meta', `In stock: ${product.stock}`),
-    element('p', 'price', `${Number(product.price).toFixed(2)} ${product.currency}`));
+    element('p', 'meta', [product.sku, product.category].filter(Boolean).join(' · ')),
+    element('p', '', product.description || ''));
+  // The partner may leave out optional fields.
+  if (attributes) node.append(element('p', 'meta', attributes));
+  if (product.stock != null) node.append(element('p', 'meta', `In stock: ${product.stock}`));
+  node.append(
+    element('p', 'price', `${Number(product.price).toFixed(2)} ${product.currency ?? 'PLN'}`));
   return node;
 }
 
@@ -75,7 +77,7 @@ async function loadExternal() {
   status.textContent = catalog.message + time;
   $('external').replaceChildren(...catalog.products.map(product => {
     const node = card(product);
-    node.append(element('p', 'meta', `Supplied by ${product.source?.application ?? 'partner'}`));
+    node.append(element('p', 'meta', `Supplied by ${product.source?.application ?? 'our partner'}`));
     return node;
   }));
   // A sleeping free server needs a minute or two to start, so try again for a while.

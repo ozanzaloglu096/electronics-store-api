@@ -28,7 +28,7 @@ public class PartnerClient {
 
     public PartnerClient(@Value("${partner.api-url:}") String apiUrl,
                          @Value("${partner.timeout:8s}") Duration timeout) {
-        this.baseUrl = apiUrl.trim().replaceAll("/+$", "");
+        this.baseUrl = apiUrl.trim().replaceAll("(/api/products)?/*$", "");
         var factory = new JdkClientHttpRequestFactory(HttpClient.newBuilder()
                 .connectTimeout(timeout)
                 .followRedirects(HttpClient.Redirect.NORMAL)
