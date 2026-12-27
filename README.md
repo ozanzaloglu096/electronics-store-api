@@ -8,7 +8,7 @@ An online electronics shop. It manages its own devices (laptops, phones, monitor
 | Partner's student ID | 79865 |
 | This application | https://electronics-store-api-xmwl.onrender.com |
 | Partner's application | https://vistula-marketplace-79865.onrender.com |
-| Partner's repository | https://github.com/murat79865/accessories-supplier-api |
+| Partner's repository | https://github.com/murat79865/vistula-marketplace-rest-integration |
 
 ## Features
 
